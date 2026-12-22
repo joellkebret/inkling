@@ -60,7 +60,7 @@ export function Room({ session, onExit }: { session: Session; onExit: () => void
   }
 
   if (status === 'expired' || status === 'invalid') return <main className="terminal"><Brand /><section className="panel entry-card">
-    <Squid className="terminal-squid" sleepy />
+    <Squid className="terminal-squid" dead />
     <h2>{status === 'expired' ? 'Room expired' : 'Session unavailable'}</h2><p>{status === 'expired' ? 'This room has ended. Create or join another room to keep playing.' : error || 'This player session is no longer available. Join a room again.'}</p>
     <button className="primary wide" onClick={onExit}>Back to home</button></section></main>
   if (!state) return <main className="terminal"><Brand /><section className="panel entry-card"><h2>Connecting to {session.room_code}…</h2><p>{error || 'Waiting for the room server.'}</p><button className="secondary wide" onClick={onExit}>Cancel</button></section></main>

@@ -1,23 +1,5 @@
-﻿/* The same illustrated squid is scaled for the mascot, logo and player stickers. */
-.squid { position: relative; display: inline-block; flex-shrink: 0; width: 1em; height: 1.04em; font-size: 64px; color: var(--ink); isolation: isolate; vertical-align: middle; }
-.squid-body { position: absolute; inset: 4% 7% 23%; background: var(--squid-color); border: max(1.5px, .025em) solid var(--ink); border-radius: 52% 49% 43% 45% / 57% 56% 37% 39%; transform: rotate(-5deg); z-index: 2; box-shadow: inset -.055em -.055em 0 #24314b16; }
-.squid-shine { position: absolute; width: 25%; height: 12%; background: #fff8; top: 12%; left: 21%; border-radius: 50%; transform: rotate(-30deg); }
-.squid-tentacle { position: absolute; bottom: 3%; width: 23%; height: 43%; border: max(1.5px, .025em) solid var(--ink); background: var(--squid-color); border-radius: 35% 40% 50% 50%; z-index: 1; transform-origin: 50% 10%; }
-.tentacle-one { left: 10%; transform: rotate(29deg); bottom: 6%; }
-.tentacle-two { left: 29%; transform: rotate(9deg); }
-.tentacle-three { left: 50%; transform: rotate(-10deg); bottom: 1%; }
-.tentacle-four { left: 69%; transform: rotate(-32deg); bottom: 6%; }
-.squid-eye { position: absolute; background: #fffdf2; border: max(1px, .018em) solid var(--ink); border-radius: 50%; display: grid; place-items: center; top: 32%; width: 32%; height: 40%; }
-.eye-left { left: 16%; transform: rotate(10deg); }
-.eye-right { right: 12%; top: 28%; width: 35%; height: 42%; transform: rotate(-8deg); }
-.squid-eye i { display: block; width: 38%; height: 45%; background: var(--ink); border-radius: 50%; transform: translate(16%, 10%); }
-.eye-right i { transform: translate(-16%, -2%); }
-.squid-mouth { position: absolute; top: 75%; left: 44%; width: 20%; height: 12%; border: max(1px, .013em) solid var(--ink); border-radius: 20% 30% 55% 60%; background: var(--ink); transform: rotate(-5deg); }
-.squid-cheek { position: absolute; background: #ed647b88; border-radius: 50%; width: 11%; height: 7%; top: 73%; }
-.cheek-left { left: 12%; } .cheek-right { right: 12%; }
-.squid.sleepy .squid-eye { height: 12%; top: 49%; background: transparent; border-width: 0 0 max(1.5px,.018em); border-radius: 0 0 50% 50%; }
-.squid.sleepy .squid-eye i { display: none; }
-.squid.sleepy .squid-mouth { background: transparent; border-radius: 50% 50% 0 0; border-width: max(1px,.013em) 0 0; }
+/* The white Paint canvas blends into the surrounding surface. */
+.squid { display: inline-block; flex-shrink: 0; width: 1em; height: 1em; font-size: 64px; object-fit: contain; mix-blend-mode: multiply; vertical-align: middle; }
 
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #a6c4ce; }
 .brand { display: flex; align-items: center; gap: 6px; font-family: "Lilita One", Arial, sans-serif; font-size: 1.9rem; line-height: 1; white-space: nowrap; }
@@ -94,11 +76,7 @@
 .game-grid { display: grid; grid-template-columns: minmax(150px, 180px) minmax(0, 1fr) minmax(215px, 250px); gap: 12px; align-items: start; }
 .stage { padding: 9px; min-width: 0; }
 .ink-section { display: flex; align-items: center; gap: 10px; padding: 0 1px 7px; min-height: 44px; }
-.ink-bottle { position: relative; width: 32px; height: 40px; flex: 0 0 32px; }
-.bottle-cap { position: absolute; top: 0; left: 8px; width: 16px; height: 8px; border: 1.5px solid var(--ink); border-radius: 2px; background: var(--yellow); z-index: 2; }
-.bottle-glass { position: absolute; inset: 7px 1px 0; border: 1.5px solid var(--ink); border-radius: 7px 7px 4px 4px; background: #fff; overflow: hidden; }
-.bottle-liquid { position: absolute; inset: auto 0 0; background: #467cae; border-top: 1px solid var(--ink); }
-.bottle-label { position: absolute; left: 3px; right: 3px; top: 10px; padding: 2px 0; background: var(--paper); border: 1px solid var(--ink); border-radius: 2px; font: 700 8px Arial, sans-serif; text-align: center; }
+.ink-bottle { width: 40px; height: 40px; flex: 0 0 40px; object-fit: contain; mix-blend-mode: multiply; }
 .ink-details { flex: 1; min-width: 0; }
 .ink-numbers { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .8rem; margin-bottom: 5px; }
 .ink-numbers span { font-variant-numeric: tabular-nums; color: var(--muted); }
@@ -106,7 +84,7 @@ progress { display: block; width: 100%; height: 12px; border: 1px solid #9eafb7;
 progress::-webkit-progress-bar { background: #edf1f3; }
 progress::-webkit-progress-value { background: #467cae; }
 progress::-moz-progress-bar { background: #467cae; }
-.low-ink .bottle-liquid, .low-ink progress::-webkit-progress-value { background: var(--coral); }
+.low-ink progress::-webkit-progress-value { background: var(--coral); }
 .low-ink progress::-moz-progress-bar { background: var(--coral); }
 .low-ink .ink-numbers strong { color: #a1303c; }
 .canvas-wrap { position: relative; }
