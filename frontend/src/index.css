@@ -1,0 +1,41 @@
+﻿@import '@fontsource/lilita-one/400.css';
+
+:root {
+  font-family: Arial, "Segoe UI", sans-serif;
+  color: #24314b;
+  background: #d6eef5;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+  --ink: #24314b;
+  --sky: #d6eef5;
+  --paper: #fff;
+  --coral: #ff8276;
+  --mint: #5bd9c0;
+  --yellow: #ffd15d;
+  --muted: #536178;
+  --border: #b5cbd3;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, select { font: inherit; }
+button {
+  cursor: pointer;
+  border: 1px solid #869fa8;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+  padding: 9px 14px;
+  font-weight: 600;
+}
+button:hover:not(:disabled) { filter: brightness(.95); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #2275a7; outline-offset: 2px; }
+input, select { border: 1px solid #9eafb7; border-radius: 5px; padding: 9px 10px; background: #fff; color: inherit; min-width: 0; }
+input:disabled { background: #edf1f3; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 2rem; line-height: 1.15; font-weight: 700; }
+h2 { font-size: 1.45rem; line-height: 1.2; font-weight: 700; }
+h3 { font-size: 1rem; }
+p { line-height: 1.5; }

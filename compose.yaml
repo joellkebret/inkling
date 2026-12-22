@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      DRAW_MULTIPLIER: ${DRAW_MULTIPLIER:-1}
+      ERASE_MULTIPLIER: ${ERASE_MULTIPLIER:-0.5}
+      CLOSE_SHORT_THRESHOLD: ${CLOSE_SHORT_THRESHOLD:-1}
+      CLOSE_LONG_THRESHOLD: ${CLOSE_LONG_THRESHOLD:-2}
+    ports:
+      - "8000:8000"
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    ports:
+      - "5173:80"
