@@ -10,7 +10,7 @@ I was reminiscing about my computer science classes in high school. Once my frie
 
 I built Inkling to learn more about real-time multiplayer games, WebSockets, and managing shared game state.
 
-*Figure 1: Screenshot from skribbl.io*:
+*Figure 1: Screenshot from skribbl.io*
 <img width="1690" height="797" alt="image" src="https://github.com/user-attachments/assets/7d5c59e7-43b3-4d37-add5-21d32ff62a1a" />
 
 
@@ -22,7 +22,7 @@ I built Inkling to learn more about real-time multiplayer games, WebSockets, and
 - Docker
 
 ## Architecture
-
+*Figure 2: Inkling architecture*
 ![Inkling architecture](docs/architecture.png)
 
 The backend handles timers, scoring and ink costs. Players send drawing events and guesses through WebSockets, and the frontend renders accepted strokes onto the canvas.
