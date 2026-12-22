@@ -2,15 +2,22 @@
 
 Inkling is a multiplayer drawing game for 2–5 friends. Take turns drawing a word and guessing what everyone else is drawing. Each round gives you a random supply of 10,000 to 20,000 ink, so every stroke counts. Ink usage depends on stroke length, regardless of brush thickness. The game picks from 300 words without repeating any within a game.
 
-## Inspiration
+Check it out :) - [inkling](https://inkling-livid.vercel.app)
 
-I was reminiscing about my computer science classes in high school. Once my friends and I had finished our work, we had free rein to do whatever we wanted on the computers. We chose to play **skribbl.io**.
+# Inspiration
+
+I was reminiscing about my computer science classes in high school. Once my friends and I had finished our work, we had free rein to do whatever we wanted on the computers. We chose to play skribbl.io.
 
 I built Inkling to learn more about real-time multiplayer games, WebSockets, and managing shared game state.
 
+*Figure 1: Screenshot from skribbl.io*:
+<img width="1690" height="797" alt="image" src="https://github.com/user-attachments/assets/7d5c59e7-43b3-4d37-add5-21d32ff62a1a" />
+
+
+
 ## Tech stack
 
-- React, TypeScript, Vite and HTML Canvas
+- React, TypeScript, and HTML Canvas
 - Python, FastAPI and WebSockets
 - Docker
 
