@@ -7,6 +7,8 @@ Inkling is a multiplayer drawing game for 2–5 friends. Take turns drawing a wo
 I was reminiscing about my computer science classes in high school. Once my friends and I had finished our work, we had free rein to do whatever we wanted on the computers. We chose to play skribbl.io.
 
 I built Inkling to learn more about real-time multiplayer games, WebSockets, and managing shared game state.
+
+*Figure 1: Screenshot from skribbl.io*:
 <img width="1666" height="842" alt="image" src="https://github.com/user-attachments/assets/5783024d-0dc1-4703-a64f-83df79843101" />
 
 
