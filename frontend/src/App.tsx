@@ -4,6 +4,7 @@ import { enterRoom, loadSession, storeSession } from './hooks/useRoom'
 import type { Session } from './protocol/messages'
 import { Room } from './components/Room'
 import { Brand, Squid } from './components/InklingArt'
+import { Analytics } from '@vercel/analytics/react';
 import './App.css'
 
 function Landing({ onEnter }: { onEnter: (session: Session) => void }) {
@@ -26,6 +27,7 @@ function Landing({ onEnter }: { onEnter: (session: Session) => void }) {
 
   return <main className="landing">
     <header className="topbar"><Brand /></header>
+    <Analytics/>
     <div className="landing-grid">
       <section className="hero">
         <Squid className="hero-squid" />
