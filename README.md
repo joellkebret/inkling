@@ -9,7 +9,8 @@ I was reminiscing about my computer science classes in high school. Once my frie
 I built Inkling to learn more about real-time multiplayer games, WebSockets, and managing shared game state.
 
 *Figure 1: Screenshot from skribbl.io*:
-<img width="1666" height="842" alt="image" src="https://github.com/user-attachments/assets/5783024d-0dc1-4703-a64f-83df79843101" />
+<img width="1690" height="797" alt="image" src="https://github.com/user-attachments/assets/7d5c59e7-43b3-4d37-add5-21d32ff62a1a" />
+
 
 
 ## Tech stack
