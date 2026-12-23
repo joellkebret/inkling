@@ -30,6 +30,9 @@ class Connection:
     def close(self, code: int = 1000):
         self.close_code = code
         self.closed.set()
+        # Wake a sender waiting on an empty queue.
+        if self.queue.empty():
+            self.queue.put_nowait(None)
 
 
 @dataclass

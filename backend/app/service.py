@@ -249,9 +249,16 @@ class RoomService:
 
     def publish_state(self, room: Room):
         room.version += 1
+        round_ = room.current_round
+        snapshots = {}
         for player in room.players.values():
             if player.connection:
-                player.connection.send(self.snapshot(room, player))
+                # Players with the same role and participation status receive identical state.
+                projection = (round_ is not None and round_.artist_id == player.id,
+                              bool(room.game and player.id in room.game.rotation))
+                if projection not in snapshots:
+                    snapshots[projection] = self.snapshot(room, player)
+                player.connection.send(snapshots[projection])
 
     def add_chat(self, room: Room, text: str, player: Player | None = None):
         room.chat.append({"id": secrets.token_hex(8), "text": text,

@@ -34,19 +34,10 @@ async def receive_action(websocket: WebSocket, limit: int):
 async def send_messages(websocket: WebSocket, connection: Connection):
     # Each client has its own sender task so a slow socket can't hold up the room
     while not connection.closed.is_set():
-        get = asyncio.create_task(connection.queue.get())
-        closed = asyncio.create_task(connection.closed.wait())
-        try:
-            done, _ = await asyncio.wait((get, closed), return_when=asyncio.FIRST_COMPLETED)
-            if get in done:
-                message = get.result()
-                if message:
-                    await asyncio.wait_for(websocket.send_json(message), timeout=5)
-        finally:
-            for task in (get, closed):
-                if not task.done():
-                    task.cancel()
-            await asyncio.gather(get, closed, return_exceptions=True)
+        message = await connection.queue.get()
+        if message is not None:
+            async with asyncio.timeout(5):
+                await websocket.send_json(message)
     if connection.close_code == 4004:
         # Make sure the client gets the room expired message before closing
         while not connection.queue.empty():
