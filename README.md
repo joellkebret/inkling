@@ -29,5 +29,16 @@ The backend handles timers, scoring and ink costs. Players send drawing events a
 
 Game data lives in memory, so restarting the backend ends active games.
 
-## What's next
-- Benchmark drawing latency and concurrent games.
+## Benchmarks
+
+An 80-second local Locust test used one Uvicorn worker and four load-generator workers. Each game had four players, with the artist drawing five segments per second and each guesser submitting a guess every five seconds. All 113 games drew concurrently for about 55 seconds.
+
+| Metric | Result |
+| --- | ---: |
+| Concurrent games | 113 |
+| Concurrent WebSocket clients | 452 |
+| Drawing broadcasts per second at full load | ~560 |
+| Drawing broadcast p95 latency | 16 ms |
+| Guess broadcast p95 latency | 24 ms |
+| Peak sampled drawing p95 at full load | 72 ms |
+| Failed operations | 0 / 44,563 |
